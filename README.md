@@ -53,6 +53,17 @@ The result is part robot, part map browser, part generative travel writer, and p
 
 ---
 
+## Text-only version (New!)
+
+A separate, hardware-free text version of The Walk is available:
+
+- Demo: https://thewalk2.pythonanywhere.com/
+- Code: https://github.com/MartinDeLaRocha/TheWalk2
+
+The text-only version chains walking legs through the day with scheduled rest pauses, shows complete fitted map snapshots on the home page, and records rest-stop journal entries with free street-map imagery (Esri World Street Map plus OpenStreetMap data, no API key) and map-derived descriptions. It does not use Google Street View camera imagery; when camera imagery is unavailable, the journal states that the description is map-derived rather than a fabricated camera observation.
+
+---
+
 ## ✨ Features
 
 - 🗺️ Random virtual exploration based on geographic coordinates
@@ -564,73 +575,6 @@ Current documentation:
 
 [OpenAI API documentation](https://platform.openai.com/docs/)
 
----
-
-# 🖥️ Graphical installation vs. GitHub version
-
-This distinction is important.
-
-## Complete installation
-
-The original exhibition/full version includes graphical presentation using:
-
-```text
-OpenCV / CV2
-PIL
-Google Maps images
-Street View images
-route graphics
-journal screens
-```
-
-The screen cycles through visual material representing the journey.
-
----
-
-## Current public GitHub source
-
-The current repository provides:
-
-```text
-thewalk_text.py
-```
-
-which is a **text-mode version**.
-
-It is functional for the main journey logic but does not include all of the image-management, graphical overlay, and presentation code used in the complete installation.
-
-This makes the public version easier to study and reproduce while keeping the main system intact.
-
----
-
-# 🖼️ Screen workflow
-
-The full installation uses the DFRobot display to show information such as:
-
-```text
-Route map
-    │
-    ▼
-Street View image
-    │
-    ▼
-Walking progress
-    │
-    ▼
-Destination
-    │
-    ▼
-AI diary
-```
-
-OpenCV is used for screen composition.
-
-One practical problem was that Google Maps imagery and the display use different aspect ratios.
-
-Rather than simply stretching every image, the graphical version composes content to fit the display while retaining usable proportions.
-
----
-
 # 📝 CSV data
 
 The Walk stores its state and journey history in CSV files.
@@ -847,18 +791,6 @@ Enable SSH if remote administration is required.
 git clone https://github.com/ronibandini/TheWalk.git
 cd TheWalk
 ```
-
----
-
-## 4. Create a Python environment
-
-On current Raspberry Pi OS releases, using a virtual environment is recommended:
-
-```bash
-python3 -m venv --system-site-packages .venv
-source .venv/bin/activate
-```
-
 ---
 
 ## 5. Install Python dependencies
@@ -1046,15 +978,6 @@ The demonstration shows the screen, servo-driven feet, virtual route progression
 
 ---
 
-# 🔬 Ideas for extending the project
-
-1. **🧭 Long-term autonomous expedition** — allow the machine to continue indefinitely while plotting its complete historical route and diary on a web map.
-
-2. **🧠 Persistent travel memory** — provide previous diary entries and visited locations to the language model so its writing gradually develops a history of places already encountered.
-
-
----
-
 # 📰 External references
 
 ## 🔧 Hackaday.io
@@ -1079,25 +1002,6 @@ The complete project page documents:
 and is included in the author's:
 
 **[Artificial Intelligence Projects collection](https://hackaday.io/list/192684-artificial-intelligence-projects)**
-
----
-
-# 🛠️ DFRobot Maker Community
-
-## The Walk, artistic walking machine
-
-DFRobot Maker Community published a detailed build covering:
-
-- parts
-- Raspberry Pi setup
-- Python dependencies
-- API configuration
-- servo movement
-- CSV files
-- optional web map
-- generated diary entries
-
-**[Explore The Walk: AI-Driven Artistic Walking Machine — DFRobot Maker Community](https://community.dfrobot.com/makelog-313497.html)**
 
 ---
 
@@ -1209,115 +1113,6 @@ API data
 ```
 
 while the installation remains physically stationary.
-
----
-
-## Public source vs. exhibition version
-
-The current GitHub repository exposes the functional:
-
-```text
-thewalk_text.py
-```
-
-text-mode implementation.
-
-The complete installation described in the project documentation contains additional graphical code for:
-
-- route imagery
-- Street View photographs
-- overlays
-- full-screen presentation
-
-Do not assume those graphical components are present in the public script.
-
----
-
-## API costs and quotas
-
-Google Maps Platform, OpenWeatherMap, and OpenAI have their own:
-
-- pricing
-- quotas
-- rate limits
-- authentication rules
-
-These can change over time.
-
-Check current service documentation before running the machine continuously.
-
-A long autonomous walk can generate many API requests.
-
----
-
-## API keys
-
-Do not publish:
-
-```text
-Google API keys
-OpenWeather API keys
-OpenAI API keys
-```
-
-inside a public Git repository.
-
-Use environment variables or a local configuration file excluded through `.gitignore`.
-
----
-
-## Google imagery and attribution
-
-Google Maps and Street View content is subject to Google Maps Platform terms, including attribution and display requirements.
-
-If the installation is exhibited publicly or its generated imagery is republished, follow the current Google Maps Platform policies.
-
----
-
-## Route availability
-
-A randomly calculated destination does not guarantee that Google Maps can produce a usable pedestrian route.
-
-A production version should handle:
-
-```text
-ZERO_RESULTS
-API errors
-invalid routes
-water
-restricted areas
-missing Street View imagery
-network failures
-```
-
-and select another destination when necessary.
-
----
-
-## Servo wear
-
-A kilometer-scale virtual route can cause thousands of servo movements.
-
-For long-running installations, expect mechanical wear and consider:
-
-- reduced motion frequency
-- larger distance-per-step ratios
-- higher-quality servos
-- scheduled rest periods
-- replaceable servo mounts
-
----
-
-## Text-only companion (The Walk2)
-
-A separate, hardware-free text version of The Walk is available:
-
-- Demo: https://thewalk2.pythonanywhere.com/
-- Code: https://github.com/MartinDeLaRocha/TheWalk2 (commit `05ee765`)
-
-The text-only version chains walking legs through the day with scheduled rest pauses, shows complete fitted map snapshots on the home page, and records rest-stop journal entries with free street-map imagery (Esri World Street Map plus OpenStreetMap data, no API key) and map-derived descriptions. It does not use Google Street View camera imagery; when camera imagery is unavailable, the journal states that the description is map-derived rather than a fabricated camera observation.
-
-The hardware project documented here remains the original servo-driven installation.
 
 ---
 
