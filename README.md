@@ -1308,6 +1308,19 @@ For long-running installations, expect mechanical wear and consider:
 
 ---
 
+## Text-only companion (The Walk2)
+
+A separate, hardware-free text version of The Walk is available:
+
+- Demo: https://thewalk2.pythonanywhere.com/
+- Code: https://github.com/MartinDeLaRocha/TheWalk2 (commit `05ee765`)
+
+The text-only version chains walking legs through the day with scheduled rest pauses, shows complete fitted map snapshots on the home page, and records rest-stop journal entries with free street-map imagery (Esri World Street Map plus OpenStreetMap data, no API key) and map-derived descriptions. It does not use Google Street View camera imagery; when camera imagery is unavailable, the journal states that the description is map-derived rather than a fabricated camera observation.
+
+The hardware project documented here remains the original servo-driven installation.
+
+---
+
 # 📜 License
 
 The Walk is released under the **MIT License**.
