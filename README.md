@@ -1,6 +1,6 @@
 # 🚶🗺️ The Walk
 
-**A virtual walking machine that randomly explores Buenos Aires through Google Maps, moves physical servo-driven feet according to route distance, collects weather and Street View data, and writes an AI-generated travel diary.**
+**A virtual walking machine that randomly explores Buenos Aires through Google Maps.**
 
 The Walk is an electronic-art project built around a question inspired by **Alfred Korzybski's** famous observation:
 
